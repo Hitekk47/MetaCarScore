@@ -62,7 +62,7 @@ const getFullContextCached = cache(async (
   p_modele_slug?: string,
   p_powertrain_slug?: string,
 ) => {
-  const { data, error } = await supabase.rpc('get_full_context_by_slugs_v3', {
+  const { data, error } = await supabase.rpc('get_full_context_by_slugs_v4', {
     p_marque_slug, p_famille_slug, p_my, p_modele_slug, p_powertrain_slug,
   });
 

@@ -85,6 +85,8 @@ async function assertApplicationInventory() {
   // activeCalls describes the historical Q4 cleanup being replayed below. The
   // brand-directory successor was added later without retiring its predecessor.
   const currentCalls = new Set([...activeCalls.keys()].filter(name => !sqlHelpers.has(name)));
+  currentCalls.delete('get_full_context_by_slugs_v3');
+  currentCalls.add('get_full_context_by_slugs_v4');
   currentCalls.delete('get_families_by_brand_v2');
   currentCalls.add('get_families_by_brand_v3');
   assert.deepEqual([...calledNames].sort(), [...currentCalls].sort(),
@@ -237,6 +239,8 @@ try {
   ]) currentRegressionSql = currentRegressionSql.replaceAll(oldName, newName);
   await db.exec(currentRegressionSql);
   console.log('PASS: current schema still enforces all ranking bounds and alias/MY regressions');
+  await db.exec(await readFile(resolve(root, 'supabase/tests/canonical_alias_scope.sql'), 'utf8'));
+  console.log('PASS: model-only aliases do not redirect their canonical family; distinct family aliases still redirect');
 } catch (error) {
   console.error(`FAIL: ${error.message}`);
   if (error.detail) console.error(error.detail);
