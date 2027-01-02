@@ -28,9 +28,9 @@ const supabase = {
     // Keep requests in flight long enough to exercise concurrent callers.
     await new Promise(resolve => setImmediate(resolve));
     if (responseMode === 'error') return { data: null, error: { message: 'fixture failure' } };
-    if (responseMode === 'empty') return { data: name === 'get_full_context_by_slugs_v3' ? [] : null, error: null };
+    if (responseMode === 'empty') return { data: name === 'get_full_context_by_slugs_v4' ? [] : null, error: null };
     const value = { fixtureCall: call.number, ...call.params };
-    return { data: name === 'get_full_context_by_slugs_v3' ? [value] : value, error: null };
+    return { data: name === 'get_full_context_by_slugs_v4' ? [value] : value, error: null };
   },
 };
 
@@ -111,7 +111,7 @@ async function verifyMemoization(name, rpcName, query, params, variants) {
   console.log(`PASS: ${name}: equal objects, concurrent callers, all dimensions and request isolation`);
 }
 
-await verifyMemoization('getFullContext', 'get_full_context_by_slugs_v3', getFullContext, context, [
+await verifyMemoization('getFullContext', 'get_full_context_by_slugs_v4', getFullContext, context, [
   { ...context, p_marque_slug: 'other-brand' },
   { ...context, p_famille_slug: 'other-family' },
   { ...context, p_my: 2025 },

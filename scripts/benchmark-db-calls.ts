@@ -26,7 +26,7 @@ async function runBaseline() {
   await db.select();
 
   // 2. Page Component
-  // Simulates: supabase.rpc('get_full_context_by_slugs_v3', ...)
+  // Simulates: supabase.rpc('get_full_context_by_slugs_v4', ...)
   await db.rpc();
 
   // Simulates: supabase.from('reviews').select(...)

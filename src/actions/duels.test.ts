@@ -94,7 +94,7 @@ describe('fetchBatchFighterReviews security', () => {
     expect(longestSlug.length).toBe(256);
     await fetchBatchFighterReviews([longestSlug, 'porsche_911_2100_911_gt3']);
     expect(mockRpc).toHaveBeenCalledTimes(2);
-    expect(mockRpc).toHaveBeenCalledWith('get_full_context_by_slugs_v3', {
+    expect(mockRpc).toHaveBeenCalledWith('get_full_context_by_slugs_v4', {
       p_marque_slug: 'porsche', p_famille_slug: '911', p_my: 2100, p_modele_slug: '911_gt3',
     });
   });
@@ -143,7 +143,7 @@ describe('fetchBatchFighterReviews security', () => {
     const result = await fetchBatchFighterReviews([EBRO, PORSCHE]);
 
     expect(mockRpc).toHaveBeenCalledTimes(2);
-    expect(mockRpc).toHaveBeenCalledWith('get_full_context_by_slugs_v3', {
+    expect(mockRpc).toHaveBeenCalledWith('get_full_context_by_slugs_v4', {
       p_marque_slug: 'ebro', p_famille_slug: 's700', p_my: 2024, p_modele_slug: 's700',
     });
     expect(result[EBRO]).toHaveLength(2);
